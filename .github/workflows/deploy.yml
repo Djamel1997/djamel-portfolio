@@ -19,12 +19,20 @@ jobs:
           username: djamel1997
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      # Cluster node: arm64 (k3d on an Apple Silicon Mac). GitHub-hosted runner: amd64.
+      # Build multi-arch images so the cluster can always pull :latest.
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build and push portfolio image
         run: |
-          docker build -f Dockerfile.portfolio -t djamel1997/djamel-portfolio:latest .
-          docker push djamel1997/djamel-portfolio:latest
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            -f Dockerfile.portfolio -t djamel1997/djamel-portfolio:latest --push .
 
       - name: Build and push CV image
         run: |
-          docker build -f Dockerfile.cv -t djamel1997/djamel-cv:latest .
-          docker push djamel1997/djamel-cv:latest
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            -f Dockerfile.cv -t djamel1997/djamel-cv:latest --push .
