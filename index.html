@@ -1,19 +1,54 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Djamel-Eddine Ladjine | Network &amp; Telecom Engineer</title>
-<meta content="Djamel-Eddine Ladjine — Junior Network Engineer / Network Analyst / NOC Analyst (5G, O-RAN, FTTH, Network Monitoring, Kubernetes, Cloudflare Zero Trust)." name="description"/>
+<title>Djamel-Eddine Ladjine | Telecommunications graduate (M.Eng., ÉTS Montréal)</title>
+<meta content="Djamel-Eddine Ladjine is a Telecommunications graduate (M.Eng., ÉTS Montréal) based in Montreal, focused on NOC operations, FTTH, network monitoring, and cloud-native infrastructure on Kubernetes." name="description"/>
 <meta content="Djamel-Eddine Ladjine" name="author"/>
-<meta content="Djamel-Eddine Ladjine | Network &amp; Telecom Engineer" property="og:title"/>
-<meta content="Telecommunications Engineer (ÉTS Montréal). FTTH, OTDR, 5G/O-RAN, Network Monitoring. Kubernetes + Cloudflare Zero Trust Tunnel projects." property="og:description"/>
+<meta content="index,follow" name="robots"/>
+<link href="https://djamel-ladjine.me" rel="canonical"/>
+<meta content="Djamel-Eddine Ladjine | Telecommunications graduate (M.Eng., ÉTS Montréal)" property="og:title"/>
+<meta content="Telecommunications graduate (M.Eng., ÉTS Montréal). FTTH, OTDR, 5G/O-RAN, monitoring, Kubernetes, and Cloudflare Zero Trust operations projects." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://djamel-ladjine.me" property="og:url"/>
+<meta content="en_CA" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Djamel-Eddine Ladjine | Telecommunications graduate (M.Eng., ÉTS Montréal)" name="twitter:title"/>
+<meta content="Telecommunications graduate (M.Eng., ÉTS Montréal) focused on NOC operations, FTTH, and cloud-native network platforms." name="twitter:description"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Djamel-Eddine Ladjine",
+  "jobTitle": "Telecommunications graduate (M.Eng., ÉTS Montréal)",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montreal",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "url": "https://djamel-ladjine.me",
+  "sameAs": [
+    "https://www.linkedin.com/in/djamel-eddine-ladjine",
+    "https://cv.djamel-ladjine.me",
+    "https://github.com/Djamel1997"
+  ],
+  "knowsAbout": [
+    "Network Operations",
+    "NOC Monitoring",
+    "FTTH",
+    "Kubernetes",
+    "Cloudflare Zero Trust",
+    "5G",
+    "O-RAN"
+  ]
+}
+</script>
 <script>
     tailwind.config = {
       theme: {
@@ -48,6 +83,17 @@
   </script>
 <style>
     body { background: #0f172a; color: #e2e8f0; overflow-x: hidden; }
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      z-index: 9999;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+      transition: width 0.08s linear;
+    }
     .gradient-text {
       background: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #a855f7 100%);
       -webkit-background-clip: text;
@@ -60,6 +106,22 @@
       background: rgba(30, 41, 59, 0.4);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: -120%;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 60%);
+      opacity: 0;
+      transform: translateX(-20%);
+      transition: opacity 0.45s ease, transform 0.7s ease;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+      transform: translateX(22%);
     }
     .hero-grid {
       background-image:
@@ -78,8 +140,13 @@
       background: #06b6d4;
       box-shadow: 0 0 20px #06b6d4;
     }
-    .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2); }
+    .hover-lift { transition: transform 0.35s cubic-bezier(.22,.61,.36,1), box-shadow 0.35s ease, border-color 0.35s ease; }
+    .hover-lift:hover { transform: translateY(-7px); box-shadow: 0 24px 46px rgba(6, 182, 212, 0.24); border-color: rgba(96,165,250,0.35); }
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s ease, box-shadow 0.35s ease;
+    }
     .nav-link { position: relative; }
     .nav-link::after {
       content: '';
@@ -92,12 +159,47 @@
       transition: width 0.3s ease;
     }
     .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: #67e8f9; }
+    .nav-link.active::after { width: 100%; }
+    #mobile-menu a.active {
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 0.6rem;
+    }
+    #home, #about, #experience, #projects, #platform, #skills, #credentials, #contact {
+      scroll-margin-top: calc(78px + env(safe-area-inset-top, 0px));
+    }
     .blob { position: absolute; filter: blur(80px); opacity: 0.4; animation: float 10s ease-in-out infinite; }
-    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(32px) scale(0.985); filter: blur(4px); transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1), filter 0.9s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .premium-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .premium-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 10%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 90%);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      z-index: -1;
+    }
+    .premium-btn:hover::before { left: 150%; }
+    .premium-btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 30px rgba(14, 165, 233, 0.22); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hover-lift, .blob, .gradient-text, .premium-btn, .tilt-card, #scroll-progress { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased">
+<div id="scroll-progress" aria-hidden="true"></div>
 <!-- Navigation -->
 <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
 <div class="glass-card border-b border-white/10">
@@ -112,7 +214,9 @@
 <a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#about">About</a>
 <a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#experience">Experience</a>
 <a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#projects">Projects</a>
+<a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#platform">Platform</a>
 <a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#skills">Skills</a>
+<a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#credentials">Training</a>
 <a class="nav-link text-sm font-medium hover:text-cyan-400 transition-colors" href="#contact">Contact</a>
 </div>
 </div>
@@ -125,93 +229,89 @@
 </div>
 </div>
 <!-- Mobile Menu -->
-<div class="hidden md:hidden glass-card border-b border-white/10" id="mobile-menu">
+<div class="md:hidden hidden glass-card border-b border-white/10" id="mobile-menu">
 <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#home">Home</a>
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#about">About</a>
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#experience">Experience</a>
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#projects">Projects</a>
+<a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#platform">Platform</a>
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#skills">Skills</a>
+<a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#credentials">Training</a>
 <a class="block px-3 py-2 text-base font-medium hover:text-cyan-400" href="#contact">Contact</a>
 </div>
 </div>
 </nav>
 <!-- Hero -->
-<section class="relative min-h-screen flex items-center justify-center hero-grid overflow-hidden pt-16" id="home">
+<section class="relative min-h-screen flex items-center justify-center hero-grid overflow-hidden pt-24 md:pt-16" id="home">
 <div class="blob bg-cyan-500 w-96 h-96 rounded-full top-20 -left-20"></div>
 <div class="blob bg-purple-500 w-80 h-80 rounded-full bottom-20 -right-20"></div>
 <div class="blob bg-indigo-500 w-64 h-64 rounded-full top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
 <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-<div class="reveal active">
+<div class="reveal active mt-5 md:mt-0">
 <p class="text-cyan-400 font-medium mb-4 tracking-widest uppercase text-sm">
-          Telecommunications Engineer · Network Operations · NOC
+          Telecommunications graduate (M.Eng., ÉTS Montréal) · Target role: Junior Network Engineer / NOC
         </p>
 <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
           Djamel-Eddine<br/>
 <span class="gradient-text">Ladjine</span>
 </h1>
 <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 font-light">
-          Junior Network Engineer focused on network monitoring, FTTH access networks, and modern 5G/O-RAN architectures.
-          I also build cloud-native infrastructure (Kubernetes + Cloudflare Zero Trust).
+          I design and operate resilient telecom and cloud-native environments with a strong operations mindset:
+          monitoring, troubleshooting, secure exposure, and continuous service improvement.
         </p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-
-  <a class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all transform hover:scale-105"
-     href="#contact">
-    Get In Touch
-  </a>
-
-  <!-- 🔥 ADD THIS -->
-  <a class="px-8 py-4 border border-purple-400/30 text-purple-200 rounded-full font-semibold hover:bg-purple-500/10 transition-all"
-     href="https://github.com/Djamel1997"
-     target="_blank"
-     rel="noreferrer">
-    <i class="fab fa-github mr-2"></i> GitHub
-  </a>
-
-  <a class="px-8 py-4 border border-white/20 rounded-full font-semibold hover:bg-white/5 transition-all"
-     href="https://cv.djamel-ladjine.me"
-     target="_blank"
-     rel="noreferrer">
-    View CV
-  </a>
-
-  <a class="px-8 py-4 border border-emerald-400/30 text-emerald-200 rounded-full font-semibold hover:bg-emerald-500/10 transition-all"
-     href="https://status.djamel-ladjine.me/status/uptime"
-     target="_blank"
-     rel="noreferrer">
-    Live Status
-  </a>
-
-
+<a class="premium-btn px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all transform hover:scale-105"
+   href="mailto:ladjine.djamel.eddine@gmail.com?subject=Opportunity%20-%20Network%20/%20NOC">
+  Email Me
+</a>
+<a class="premium-btn px-8 py-4 border border-white/20 rounded-full font-semibold hover:bg-white/5 transition-all"
+   href="https://cv.djamel-ladjine.me"
+   target="_blank"
+   rel="noreferrer">
+  View CV
+</a>
+<a class="premium-btn px-8 py-4 border border-purple-400/30 text-purple-200 rounded-full font-semibold hover:bg-purple-500/10 transition-all"
+   href="https://www.linkedin.com/in/djamel-eddine-ladjine"
+   target="_blank"
+   rel="noreferrer">
+  <i class="fab fa-linkedin mr-2"></i> LinkedIn
+</a>
+<a class="premium-btn px-8 py-4 border border-emerald-400/30 text-emerald-200 rounded-full font-semibold hover:bg-emerald-500/10 transition-all"
+   href="https://status.djamel-ladjine.me/status/uptime"
+   target="_blank"
+   rel="noreferrer">
+  Live Status
+</a>
 </div>
-<!-- Tags -->
- 
 <div class="mt-6 flex justify-center flex-wrap gap-4 text-sm text-gray-400">
-  <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Montréal, QC</span>
+  <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Montreal, QC</span>
   <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">FTTH · OTDR</span>
   <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">5G · O-RAN</span>
   <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Kubernetes</span>
+  <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">OIQ file in progress</span>
 </div>
-
-<!-- NOC Capabilities (separate block) -->
- 
-<div class="mt-10 max-w-3xl mx-auto text-left text-sm text-gray-300 glass-card rounded-xl p-5 border border-white/10">
-  <p class="text-cyan-400 text-xs uppercase tracking-widest mb-2 text-center">
-  Operational Capabilities
-</p>
-  <p class="font-semibold text-white mb-2">What I can do in a NOC / Network team:</p>
-  <ul class="list-disc pl-5 space-y-1">
-    <li>Monitor network KPIs and detect anomalies</li>
-    <li>Troubleshoot service degradation and connectivity issues</li>
-    <li>Work in 24/7 operational environments</li>
-    <li>Analyze incidents and support service restoration</li>
-    <li>Document procedures and improve monitoring workflows</li>
-  </ul>
-</div>
+<div class="mt-8 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+  <div class="glass-card rounded-xl p-4 border border-white/10">
+    <p class="text-[11px] text-gray-500 uppercase tracking-wider mb-1">Target Roles</p>
+    <p class="text-sm text-white font-medium">Junior Network Engineer / NOC</p>
+  </div>
+  <div class="glass-card rounded-xl p-4 border border-white/10">
+    <p class="text-[11px] text-gray-500 uppercase tracking-wider mb-1">Core Focus</p>
+    <p class="text-sm text-white font-medium">Monitoring, incidents, service quality</p>
+  </div>
+  <div class="glass-card rounded-xl p-4 border border-white/10">
+    <p class="text-[11px] text-gray-500 uppercase tracking-wider mb-1">Cloud Practice</p>
+    <p class="text-sm text-white font-medium">Kubernetes + Zero Trust operations</p>
+  </div>
+  <div class="glass-card rounded-xl p-4 border border-emerald-400/25 bg-emerald-500/10">
+    <p class="text-[11px] text-emerald-200 uppercase tracking-wider mb-1">Professional Status</p>
+    <p class="text-sm text-emerald-100 font-medium">OIQ admission procedure in progress</p>
+  </div>
 </div>
 <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
 <i class="fas fa-chevron-down text-cyan-400 text-2xl"></i>
+</div>
 </div>
 </div>
 </section>
@@ -253,30 +353,53 @@
 <h2 class="font-display text-4xl font-bold mb-6">About <span class="gradient-text">Me</span></h2>
 <div class="space-y-4 text-gray-300 leading-relaxed">
 <p>
-              Telecommunications Engineer with a Master’s degree in Telecommunications Network Engineering from ÉTS Montréal.
-              I have hands-on experience in FTTH access networks (installation, validation, OTDR troubleshooting) and strong interest
-              in network operations and NOC environments.
+              Telecommunications graduate (M.Eng., ÉTS Montréal), specialized in Telecommunications Network Engineering,
+              combining telecom fundamentals with hands-on operational execution.
             </p>
 <p>
-              I also build cloud-native lab projects using Kubernetes and Cloudflare Zero Trust Tunnel—useful skills for modern
-              telecom infrastructure teams.
+              I am focused on Junior Network Engineer and NOC Analyst opportunities where I can contribute in monitoring,
+              troubleshooting, KPI follow-up, and platform reliability.
             </p>
-<div class="grid grid-cols-2 gap-6 mt-8">
-<div class="border-l-2 border-cyan-500 pl-4">
+<ul class="space-y-2 text-sm text-gray-300">
+<li class="flex items-start"><i class="fas fa-check text-cyan-400 mr-2 mt-1 text-xs"></i><span>FTTH field experience with installation, validation, and OTDR troubleshooting.</span></li>
+<li class="flex items-start"><i class="fas fa-check text-cyan-400 mr-2 mt-1 text-xs"></i><span>Cloud-native lab operations using Kubernetes, Cloudflare Tunnel, and observability tooling.</span></li>
+<li class="flex items-start"><i class="fas fa-check text-cyan-400 mr-2 mt-1 text-xs"></i><span>Structured operations mindset: incidents, documentation, and continuous improvement.</span></li>
+</ul>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+<div class="group rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/[0.07] hover:border-cyan-400/35 transition-all duration-300">
+<div class="flex items-center gap-2 mb-2">
+<i class="fa-solid fa-location-dot text-cyan-300"></i>
 <h4 class="font-bold text-white text-lg">Location</h4>
-<p class="text-gray-400">Montréal, QC</p>
 </div>
-<div class="border-l-2 border-purple-500 pl-4">
+<p class="text-gray-300">Montreal, QC</p>
+</div>
+<div class="group rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/[0.07] hover:border-purple-400/35 transition-all duration-300">
+<div class="flex items-center gap-2 mb-2">
+<i class="fa-solid fa-graduation-cap text-purple-300"></i>
 <h4 class="font-bold text-white text-lg">Education</h4>
-<p class="text-gray-400">M.Eng. (ÉTS) · Telecom Networks</p>
 </div>
-<div class="border-l-2 border-indigo-500 pl-4">
+<p class="text-gray-300">M.Eng. (ETS) - Telecom Networks</p>
+</div>
+<div class="group rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/[0.07] hover:border-indigo-400/35 transition-all duration-300">
+<div class="flex items-center gap-2 mb-2">
+<i class="fa-solid fa-chart-line text-indigo-300"></i>
 <h4 class="font-bold text-white text-lg">Focus</h4>
-<p class="text-gray-400">Monitoring · Troubleshooting · KPIs</p>
 </div>
-<div class="border-l-2 border-pink-500 pl-4">
+<p class="text-gray-300">Monitoring - Troubleshooting - KPIs</p>
+</div>
+<div class="group rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/[0.07] hover:border-pink-400/35 transition-all duration-300">
+<div class="flex items-center gap-2 mb-2">
+<i class="fa-solid fa-globe text-pink-300"></i>
 <h4 class="font-bold text-white text-lg">Languages</h4>
-<p class="text-gray-400">English · French · Arabic</p>
+</div>
+<p class="text-gray-300">French (fluent) · English (professional) · Arabic (native)</p>
+</div>
+<div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-cyan-500/10 to-blue-500/15 border border-emerald-400/30 p-5 shadow-lg shadow-emerald-500/10">
+<div class="flex items-center justify-between gap-3 mb-2">
+<h4 class="font-bold text-white text-lg flex items-center gap-2"><i class="fa-solid fa-id-badge text-emerald-300"></i> Professional Status</h4>
+<span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">In Progress</span>
+</div>
+<p class="text-emerald-100 font-medium">OIQ admission procedure in progress</p>
 </div>
 </div>
 <div class="mt-8 flex flex-wrap gap-3">
@@ -297,7 +420,6 @@
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-16 reveal">
 <h2 class="font-display text-4xl font-bold mb-4">Professional <span class="gradient-text">Journey</span></h2>
-<p class="text-gray-400">Real experience and education (no placeholders)</p>
 </div>
 <div class="relative border-l-2 border-white/10 ml-4 md:ml-0 space-y-12">
 <!-- Bridor -->
@@ -306,7 +428,7 @@
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
 <div>
 <h3 class="text-xl font-bold text-white">Operations Associate – Production (SAP)</h3>
-<p class="text-cyan-400 font-medium">Bridor Inc · Boucherville, QC</p>
+<p class="text-cyan-400 font-medium">Bridor · Boucherville, QC</p>
 </div>
 <span class="text-gray-500 text-sm mt-2 md:mt-0">Jul 2023 – Present</span>
 </div>
@@ -322,15 +444,40 @@
 </div>
 </div>
 </div>
+<!-- Algérie Télécom Network Support Analyst -->
+<div class="relative pl-8 md:pl-12 reveal timeline-item">
+<div class="glass-card rounded-xl p-6 hover-lift">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+<div>
+<h3 class="text-xl font-bold text-white">Network Support Analyst</h3>
+<p class="text-purple-400 font-medium">Algérie Télécom · Sidi Bel Abbès</p>
+</div>
+<span class="text-gray-500 text-sm mt-2 md:mt-0">Sep 2021 – Jun 2022</span>
+</div>
+<ul class="text-gray-400 space-y-2 list-disc pl-5">
+<li>ADSL/VDSL incident support.</li>
+<li>Root cause analysis.</li>
+<li>KPI monitoring.</li>
+<li>QoS improvement.</li>
+<li>Support procedure optimization.</li>
+</ul>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">ADSL/VDSL</span>
+<span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">RCA</span>
+<span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">KPIs</span>
+<span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">QoS</span>
+</div>
+</div>
+</div>
 <!-- Algeria Telecom FTTH -->
 <div class="relative pl-8 md:pl-12 reveal timeline-item">
 <div class="glass-card rounded-xl p-6 hover-lift">
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
 <div>
-<h3 class="text-xl font-bold text-white">Junior Fiber Access Network Technician (FTTH)</h3>
-<p class="text-purple-400 font-medium">Algérie Télécom · Sidi Bel Abbès</p>
+<h3 class="text-xl font-bold text-white">Network Technician – FTTH</h3>
+<p class="text-purple-400 font-medium">Algérie Télécom (Optical Maintenance Support Centre) · Sidi Bel Abbès</p>
 </div>
-<span class="text-gray-500 text-sm mt-2 md:mt-0">Nov 2021 – Jun 2022</span>
+<span class="text-gray-500 text-sm mt-2 md:mt-0">Nov 2020 – Jun 2021</span>
 </div>
 <ul class="text-gray-400 space-y-2 list-disc pl-5">
 <li>Deployed and maintained FTTH access network infrastructure for residential customers.</li>
@@ -352,7 +499,7 @@
   <div class="glass-card rounded-xl p-6 hover-lift">
     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
       <div>
-        <h3 class="text-xl font-bold text-white">Master’s — Telecommunications Network Engineering</h3>
+        <h3 class="text-xl font-bold text-white">M.Eng. Telecommunications Network Engineering</h3>
         <p class="text-indigo-400 font-medium">ÉTS Montréal</p>
       </div>
       <span class="text-gray-500 text-sm mt-2 md:mt-0">Sep 2022 – Feb 2025</span>
@@ -403,10 +550,10 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
       <div>
         <h3 class="text-xl font-bold text-white">
-          Master’s — Telecommunications Systems
+          Master’s, Telecommunications Systems
         </h3>
         <p class="text-indigo-400 font-medium">
-          University of Djillali Liabès, Algeria
+          Université Djillali Liabès
         </p>
       </div>
       <span class="text-gray-500 text-sm mt-2 md:mt-0">2018 – 2020</span>
@@ -434,7 +581,7 @@
   </div>
 </div>
 
-<!-- Bachelor’s Djillali Liabès -->
+<!-- Licence Djillali Liabès -->
 
 <div class="relative pl-8 md:pl-12 reveal timeline-item">
   <div class="glass-card rounded-xl p-6 hover-lift">
@@ -442,10 +589,10 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
       <div>
         <h3 class="text-xl font-bold text-white">
-          Bachelor’s — Telecommunications
+          Licence, Telecommunications
         </h3>
         <p class="text-indigo-400 font-medium">
-          University of Djillali Liabès, Algeria
+          Université Djillali Liabès
         </p>
       </div>
       <span class="text-gray-500 text-sm mt-2 md:mt-0">2015 – 2018</span>
@@ -482,15 +629,15 @@
 <section class="py-24 relative" id="projects">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-16 reveal">
-<h2 class="font-display text-4xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
-<p class="text-gray-400">Practical work that demonstrates network + cloud-native skills</p><div class="mt-8 max-w-4xl mx-auto glass-card rounded-2xl p-6 border border-white/10 reveal">
+<h2 class="font-display text-4xl font-bold mb-4">Selected <span class="gradient-text">Projects</span></h2>
+<p class="text-gray-400">Evidence-based work: telecom operations, monitoring, and cloud-native platform reliability.</p><div class="mt-8 max-w-4xl mx-auto glass-card rounded-2xl p-6 border border-white/10 reveal overflow-hidden">
 <div class="flex items-start justify-between gap-6 flex-col md:flex-row">
-<div class="flex-1">
+<div class="flex-1 min-w-0">
 <h3 class="text-lg font-bold mb-2">Live Architecture</h3>
 <p class="text-gray-400 text-sm mb-4">
       This portfolio is served from a local Kubernetes cluster and published securely using Cloudflare Tunnel (no inbound ports opened).
     </p>
-<pre class="text-xs md:text-sm bg-black/30 border border-white/10 rounded-xl p-4 overflow-x-auto text-gray-200">
+<pre class="w-full max-w-full text-[11px] sm:text-xs md:text-sm bg-black/30 border border-white/10 rounded-xl p-4 overflow-x-auto whitespace-pre-wrap md:whitespace-pre break-words text-gray-200">
 Browser (HTTPS)
   ↓
 Cloudflare (TLS termination + proxy)
@@ -513,50 +660,10 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
 </div>
 </div>
 
-<!-- Platform Skills (DevOps / Cloud-Native) -->
-<div class="mt-10 max-w-4xl mx-auto glass-card rounded-2xl p-6 border border-white/10 reveal">
-  <div class="flex items-start justify-between gap-6 flex-col md:flex-row">
-    <div class="flex-1">
-      <h3 class="text-lg font-bold mb-2">Platform Skills (Production-style)</h3>
-      <p class="text-gray-400 text-sm mb-4">
-        This platform is built and operated like a real environment: secure exposure (Zero Trust), observability, uptime tracking,
-        and multi-service operations.
-      </p>
-
-      <div class="grid sm:grid-cols-2 gap-3 text-sm">
-        <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-          <div class="font-semibold text-white mb-1">Kubernetes</div>
-          <div class="text-gray-400">Deployments · Services · ConfigMaps · Secrets · PVCs</div>
-        </div>
-        <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-          <div class="font-semibold text-white mb-1">Zero Trust Exposure</div>
-          <div class="text-gray-400">Cloudflare Tunnel · No public IP · No open ports</div>
-        </div>
-        <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-          <div class="font-semibold text-white mb-1">DNS & HTTPS</div>
-          <div class="text-gray-400">Subdomain routing · Cloudflare-managed TLS</div>
-        </div>
-        <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-          <div class="font-semibold text-white mb-1">Monitoring & Uptime</div>
-          <div class="text-gray-400">Prometheus · Grafana · Uptime Kuma status page</div>
-        </div>
-      </div>
-
-      <div class="mt-4 flex flex-wrap gap-2">
-        <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-sm border border-cyan-500/20">Kubernetes Ops</span>
-        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-300 rounded-full text-sm border border-emerald-500/20">Zero Trust</span>
-        <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-sm border border-indigo-500/20">Observability</span>
-        <span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">Uptime</span>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="mt-12 grid md:grid-cols-2 gap-8">
 
 <!-- Project 1 -->
 <div class="glass-card rounded-xl p-6 hover-lift reveal">
-  
   <div class="flex items-center gap-3 mb-3">
     <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center">
       <i class="fas fa-cloud text-cyan-400 text-xl"></i>
@@ -565,108 +672,33 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
   </div>
 
   <p class="text-gray-400 mb-4">
-    Designed and operated a cloud-native platform hosted on Kubernetes,
-    securely exposed using Cloudflare Zero Trust (no public IP, no open ports).
+    Designed and operated a production-style multi-service platform on Kubernetes, securely exposed through
+    Cloudflare Zero Trust (no public IP and no inbound ports).
   </p>
-  <p class="text-gray-400 mb-4">
-    Built and operated a production-style multi-service platform using Kubernetes and Zero Trust networking.
-  </p>
-<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6 mb-4">
 
-  <!-- Portfolio -->
-  <a href="https://djamel-ladjine.me" target="_blank"
-     class="glass-card p-4 rounded-xl hover-lift flex flex-col items-center text-center">
-    <div class="text-2xl mb-2">🌐</div>
-    <p class="text-white font-medium">Portfolio</p>
-  </a>
-
-  <!-- CV -->
-  <a href="https://cv.djamel-ladjine.me" target="_blank"
-     class="glass-card p-4 rounded-xl hover-lift flex flex-col items-center text-center">
-    <div class="text-2xl mb-2">📄</div>
-    <p class="text-white font-medium">CV</p>
-  </a>
-
-  <!-- Grafana -->
-  <a href="https://grafana.djamel-ladjine.me" target="_blank"
-     class="glass-card p-4 rounded-xl hover-lift flex flex-col items-center text-center">
-    <div class="text-2xl mb-2">📊</div>
-    <p class="text-white font-medium">Grafana</p>
-  </a>
-
-  <!-- Status -->
-  <a href="https://status.djamel-ladjine.me/status/uptime" target="_blank"
-     class="glass-card p-4 rounded-xl hover-lift flex flex-col items-center text-center">
-    <div class="text-2xl mb-2">⏱</div>
-    <p class="text-white font-medium">Status</p>
-  </a>
-
-  <!-- Nextcloud -->
-  <a href="https://cloud.djamel-ladjine.me" target="_blank"
-     class="glass-card p-4 rounded-xl hover-lift flex flex-col items-center text-center">
-    <div class="text-2xl mb-2">☁️</div>
-    <p class="text-white font-medium">Cloud</p>
-  </a>
-
-</div>
   <ul class="text-gray-400 space-y-2 list-disc pl-5 mb-4">
-
-    <li>Designed and operated a production-style platform hosting 5+ services with high availability</li>
-    <li>Ensured secure public access using Zero Trust (no public IP, no open ports)</li>
-    <li>Monitored service health and availability using Prometheus, Grafana, and Uptime Kuma</li>
-    <li>Handled service exposure, routing, and DNS through Cloudflare Tunnel</li>
-    <li>Managed Kubernetes resources (Deployments, Services, ConfigMaps, Secrets)</li>
-    <li>Integrated observability with Prometheus and Grafana</li>
-    <li>Ensured high availability and service isolation</li>
-
+    <li>Managed services, routing, and secure exposure for portfolio, CV, and status endpoints.</li>
+    <li>Implemented observability using Prometheus, Grafana, and Uptime Kuma.</li>
+    <li>Operated Kubernetes resources (Deployments, Services, ConfigMaps, Secrets, PVCs).</li>
+    <li>Applied operational workflows for validation, troubleshooting, and availability checks.</li>
   </ul>
 
-  <!-- Tags -->
-  <div class="flex flex-wrap gap-2">
+  <div class="flex flex-wrap gap-2 mb-4">
     <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-sm border border-cyan-500/20">Kubernetes</span>
     <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-sm border border-cyan-500/20">Cloudflare Tunnel</span>
     <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-sm border border-cyan-500/20">Zero Trust</span>
+    <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-sm border border-cyan-500/20">Observability</span>
   </div>
 
-  <!-- Mini Architecture -->
-  <div class="mt-4 text-xs bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-gray-300">
-    Cloudflare → Zero Trust Tunnel → Kubernetes → Multi-service architecture
+  <div class="grid grid-cols-2 gap-2 text-xs">
+    <a class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 hover:bg-white/10 transition" href="https://djamel-ladjine.me" rel="noreferrer" target="_blank">Portfolio</a>
+    <a class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 hover:bg-white/10 transition" href="https://cv.djamel-ladjine.me" rel="noreferrer" target="_blank">CV</a>
+    <a class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 hover:bg-white/10 transition" href="https://status.djamel-ladjine.me/status/uptime" rel="noreferrer" target="_blank">Status</a>
+    <span class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-400">Grafana (private)</span>
   </div>
-  <p class="text-xs text-gray-500 mt-2">
-    Real production-style environment with multiple live services and monitoring.
-  </p>
-
-  <!-- Separator -->
-  <div class="mt-5 border-t border-white/10"></div>
-
-  <!-- Compact Info Grid -->
-  <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
-    
-    <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2">
-      <p class="text-gray-500 text-[11px]">Exposure</p>
-      <p class="text-white font-medium text-sm">Zero Trust</p>
-    </div>
-
-    <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2">
-      <p class="text-gray-500 text-[11px]">Infrastructure</p>
-      <p class="text-white font-medium text-sm">Kubernetes</p>
-    </div>
-
-    <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2">
-      <p class="text-gray-500 text-[11px]">Monitoring</p>
-      <p class="text-white font-medium text-sm">Prometheus</p>
-    </div>
-
-    <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2">
-      <p class="text-gray-500 text-[11px]">Security</p>
-      <p class="text-white font-medium text-sm">No public IP</p>
-    </div>
-
-  </div>
-
 </div>
 
-  <!-- Project 2 -->
+<!-- Project 2 -->
   <div class="glass-card rounded-xl p-6 hover-lift reveal">
     <div class="flex items-center gap-3 mb-3">
       <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center">
@@ -706,6 +738,9 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
   </div>
 
   <!-- Project 3 -->
+  <div class="md:col-span-2">
+    <p class="text-xs uppercase tracking-[0.18em] text-gray-500 mb-3">Additional project</p>
+  </div>
   <div class="glass-card rounded-xl p-6 hover-lift reveal">
     <div class="flex items-center gap-3 mb-3">
       <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center">
@@ -737,29 +772,7 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
     </div>
 </div>
 
-  <!-- Project 3 -->
-<div class="glass-card rounded-xl p-6 hover-lift reveal">
-  <div class="flex items-center gap-3 mb-3">
-    <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
-      <i class="fas fa-chart-line text-purple-400 text-xl"></i>
-    </div>
-    <h3 class="text-xl font-bold">
-      Network Performance & KPI Monitoring
-    </h3>
-  </div>
-
-  <p class="text-gray-400 mb-4">
-    Experience analyzing telecom network performance using radio KPIs and applying monitoring and troubleshooting workflows
-    aligned with NOC operations.
-  </p>
-
-  <div class="flex flex-wrap gap-2">
-    <span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">KPIs</span>
-    <span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">Monitoring</span>
-    <span class="px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-sm border border-purple-500/20">Troubleshooting</span>
-  </div>
-</div>
-
+  
 
 </div>
 <div class="mt-12 text-center">
@@ -773,8 +786,90 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
   </a>
 </div>
 </div>
-</div>
 </section>
+
+<!-- Platform -->
+<section class="py-24 relative bg-slate-900/50" id="platform">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-display text-4xl font-bold mb-4">
+        Personal Cloud <span class="gradient-text">Platform</span>
+      </h2>
+      <p class="text-gray-400 max-w-3xl mx-auto">
+        A production-style self-hosted environment built on Kubernetes and Cloudflare Zero Trust, designed to demonstrate
+        secure service exposure, observability, uptime tracking, and operational discipline.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+
+      <div class="glass-card rounded-2xl p-6 hover-lift reveal">
+        <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-5">
+          <i class="fas fa-shield-halved text-2xl text-cyan-400"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Current Architecture</h3>
+        <ul class="text-gray-400 space-y-2 list-disc pl-5 text-sm">
+          <li>Kubernetes workloads using Deployments, Services, ConfigMaps, Secrets, and PVCs.</li>
+          <li>Cloudflare Zero Trust Tunnel for outbound-only secure access.</li>
+          <li>No public IP exposure and no inbound firewall ports opened.</li>
+          <li>DNS and HTTPS handled through Cloudflare-managed routing.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 hover-lift reveal" style="transition-delay: 100ms">
+        <div class="w-14 h-14 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-5">
+          <i class="fas fa-chart-simple text-2xl text-emerald-300"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Observability</h3>
+        <ul class="text-gray-400 space-y-2 list-disc pl-5 text-sm">
+          <li>Prometheus and Grafana for Kubernetes and workload monitoring.</li>
+          <li>Uptime Kuma for service availability tracking and public status page.</li>
+          <li>Live endpoints for portfolio, CV, cloud storage, monitoring, and status.</li>
+          <li>Operational mindset: monitor, validate, troubleshoot, document, improve.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 hover-lift reveal" style="transition-delay: 200ms">
+        <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-5">
+          <i class="fas fa-rocket text-2xl text-purple-400"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Next Upgrades</h3>
+        <ul class="text-gray-400 space-y-2 list-disc pl-5 text-sm">
+          <li>Alertmanager rules for pod failures, endpoint downtime, and resource saturation.</li>
+          <li>Cloudflare Access to protect Grafana, Uptime Kuma admin, and private dashboards.</li>
+          <li>GitHub Actions CI/CD for automatic portfolio and CV deployments.</li>
+          <li>Runbooks for incident response, recovery steps, and operational handover.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-10 glass-card rounded-2xl p-6 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Why this matters</h3>
+          <p class="text-gray-400 max-w-3xl">
+            This project demonstrates more than a portfolio website: it shows the ability to operate a small platform with
+            secure networking, monitoring, uptime validation, multi-service routing, and production-style deployment workflows.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a class="px-5 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 hover:bg-emerald-500/15 transition"
+             href="https://status.djamel-ladjine.me/status/uptime" rel="noreferrer" target="_blank">
+            <i class="fa-solid fa-heart-pulse mr-2"></i> View Live Status
+          </a>
+          <a class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition"
+             href="https://cv.djamel-ladjine.me" rel="noreferrer" target="_blank">
+            <i class="fa-solid fa-file-lines mr-2 text-cyan-400"></i> View CV
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- Skills -->
 <section class="py-24 relative" id="skills">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -814,6 +909,7 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
 <h3 class="text-xl font-bold mb-3">Cloud &amp; Tools</h3>
 <ul class="space-y-2 text-gray-400">
 <li class="flex items-center"><i class="fas fa-check text-indigo-400 mr-2 text-sm"></i> Kubernetes (Deployments, Services, ConfigMaps, Secrets, PVCs)</li>
+<li class="flex items-center"><i class="fas fa-check text-indigo-400 mr-2 text-sm"></i> AWS Cloud Practitioner Essentials</li>
 <li class="flex items-center"><i class="fas fa-check text-indigo-400 mr-2 text-sm"></i> Cloudflare Zero Trust &amp; Tunnel (no public IPs / no open ports)</li>
 <li class="flex items-center"><i class="fas fa-check text-indigo-400 mr-2 text-sm"></i> DNS &amp; HTTPS architecture</li>
 <li class="flex items-center"><i class="fas fa-check text-indigo-400 mr-2 text-sm"></i> Prometheus &amp; Grafana monitoring</li>
@@ -823,71 +919,59 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
 </ul>
 </div>
 </div>
-<!-- Certifications -->
-<div class="mt-16 reveal">
-  <h3 class="text-2xl font-bold mb-8 text-center">Certifications & Training</h3>
+<!-- Professional training -->
+<div class="mt-16 reveal" id="credentials">
+  <h3 class="text-2xl font-bold mb-3 text-center">Professional training</h3>
+  <p class="text-sm text-gray-400 text-center mb-8">Current training track and professional progression aligned with network operations.</p>
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
-    <!-- CCNA -->
     <div class="glass-card rounded-lg p-4 text-center hover-lift">
       <i class="fas fa-network-wired text-3xl text-cyan-400 mb-2"></i>
-      <p class="font-semibold text-sm">CCNA</p>
-      <p class="text-xs text-gray-500 mt-1">In Progress</p>
+      <p class="font-semibold text-sm">CCNA coursework: Networking Basics, Switching, Addressing and Routing</p>
+      <p class="text-xs text-gray-500 mt-1">Coursera</p>
     </div>
-
-    <!-- AWS -->
     <div class="glass-card rounded-lg p-4 text-center hover-lift">
       <i class="fas fa-cloud text-3xl text-purple-400 mb-2"></i>
-      <p class="font-semibold text-sm">AWS Cloud Practitioner</p>
-      <p class="text-xs text-gray-500 mt-1">In Progress</p>
+      <p class="font-semibold text-sm">AWS Cloud Practitioner Essentials</p>
+      <p class="text-xs text-gray-500 mt-1">Amazon Web Services (Coursera)</p>
     </div>
-
-    <!-- Google Cloud -->
+    <div class="glass-card rounded-lg p-4 text-center hover-lift">
+      <i class="fas fa-shield-alt text-3xl text-red-400 mb-2"></i>
+      <p class="font-semibold text-sm">FortiGate Administrator</p>
+      <p class="text-xs text-gray-500 mt-1">Fortinet (Coursera)</p>
+    </div>
+    <div class="glass-card rounded-lg p-4 text-center hover-lift">
+      <i class="fas fa-dharmachakra text-3xl text-indigo-400 mb-2"></i>
+      <p class="font-semibold text-sm">Certified Kubernetes Administrator (CKA) preparation</p>
+      <p class="text-xs text-gray-500 mt-1">Pearson (Coursera)</p>
+    </div>
+    <div class="glass-card rounded-lg p-4 text-center hover-lift">
+      <i class="fas fa-tools text-3xl text-yellow-400 mb-2"></i>
+      <p class="font-semibold text-sm">Computer System Installation and Maintenance</p>
+      <p class="text-xs text-gray-500 mt-1">Certificate</p>
+    </div>
     <div class="glass-card rounded-lg p-4 text-center hover-lift">
       <i class="fas fa-globe text-3xl text-emerald-400 mb-2"></i>
       <p class="font-semibold text-sm">Google Cloud Networking</p>
-      <p class="text-xs text-gray-500 mt-1">In Progress</p>
+      <p class="text-xs text-gray-500 mt-1">Coursera · In progress</p>
     </div>
-
-    <!-- Kubernetes -->
     <div class="glass-card rounded-lg p-4 text-center hover-lift">
-      <i class="fas fa-dharmachakra text-3xl text-indigo-400 mb-2"></i>
-      <p class="font-semibold text-sm">Kubernetes (CKA Track)</p>
-      <p class="text-xs text-gray-500 mt-1">Hands-on Training</p>
+      <i class="fas fa-project-diagram text-3xl text-blue-400 mb-2"></i>
+      <p class="font-semibold text-sm">Cisco Networking Fundamentals</p>
+      <p class="text-xs text-gray-500 mt-1">Coursera · In progress</p>
     </div>
-
-    <!-- Fortinet -->
-    <div class="glass-card rounded-lg p-4 text-center hover-lift">
-      <i class="fas fa-shield-alt text-3xl text-red-400 mb-2"></i>
-      <p class="font-semibold text-sm">FortiGate Administration</p>
-      <p class="text-xs text-gray-500 mt-1">Fortinet Training</p>
-    </div>
-
-    <!-- System -->
-    <div class="glass-card rounded-lg p-4 text-center hover-lift">
-      <i class="fas fa-tools text-3xl text-yellow-400 mb-2"></i>
-      <p class="font-semibold text-sm">System Installation & Maintenance</p>
-      <p class="text-xs text-gray-500 mt-1">Technical Certification</p>
-    </div>
-
-    <div class="glass-card rounded-lg p-4 text-center hover-lift">
-  <i class="fas fa-project-diagram text-3xl text-blue-400 mb-2"></i>
-  <p class="font-semibold text-sm">Cisco Networking Fundamentals</p>
-  <p class="text-xs text-gray-500 mt-1">
-    Switching • Routing • IP Addressing
-  </p>
-  <p class="text-xs text-gray-400 mt-1">Training</p>
-</div>
 
   </div>
 </div>
+</div>
+</section>
 <!-- Contact -->
 <section class="py-24 relative bg-slate-900/50" id="contact">
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center mb-16 reveal">
 <h2 class="font-display text-4xl font-bold mb-4">Let's <span class="gradient-text">Connect</span></h2>
-<p class="text-gray-400">Open to Junior Network / NOC opportunities</p>
+<p class="text-gray-400">Open to Junior Network Engineer and NOC Analyst opportunities in Montreal and remote-friendly teams.</p>
 </div>
 <div class="glass-card rounded-2xl p-8 md:p-12 reveal">
 <div class="grid md:grid-cols-2 gap-12">
@@ -1002,17 +1086,155 @@ Kubernetes Services (portfolio / cv / nextcloud / monitoring stack)
       else navbar.classList.remove('shadow-lg');
     });
 
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          document.getElementById('mobile-menu').classList.add('hidden');
+    // Scroll progress indicator
+    const progressBar = document.getElementById('scroll-progress');
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    };
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress);
+
+    // Premium tilt effect (desktop only, disabled when the user prefers reduced motion)
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (finePointer) {
+      document.querySelectorAll('.hover-lift').forEach((card) => {
+        card.classList.add('tilt-card');
+        card.addEventListener('mousemove', (e) => {
+          // Checked on every move so a preference change applies without reloading.
+          if (reducedMotion.matches) {
+            card.style.transform = '';
+            return;
+          }
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotateY = (px - 0.5) * 8;
+          const rotateX = (0.5 - py) * 7;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // Navigation sync + smooth scroll (iOS-safe offsets)
+    const sectionHashes = ['#home', '#about', '#experience', '#projects', '#platform', '#skills', '#credentials', '#contact'];
+    const navLinks = Array.from(document.querySelectorAll('a[href^="#"]'))
+      .filter((link) => sectionHashes.includes(link.getAttribute('href')));
+    const sectionNodes = sectionHashes
+      .map((hash) => document.querySelector(hash))
+      .filter(Boolean);
+
+    const isIOS = /iP(ad|hone|od)/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const getVisualTopOffset = () => {
+      return window.visualViewport ? window.visualViewport.offsetTop : 0;
+    };
+
+    const getNavOffset = () => {
+      const navbar = document.getElementById('navbar');
+      return (navbar ? navbar.offsetHeight : 64) + getVisualTopOffset() + 16;
+    };
+
+    const setActiveNav = (hash) => {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === hash;
+        link.classList.toggle('active', isActive);
+      });
+    };
+
+    // Pending iOS scroll corrections; cancelled on any new navigation or user scroll input
+    // so a stale correction never pulls the page back to a previous target.
+    let pendingScrollFixes = [];
+    const cancelScrollFixes = () => {
+      pendingScrollFixes.forEach(clearTimeout);
+      pendingScrollFixes = [];
+    };
+    ['touchstart', 'wheel', 'keydown'].forEach((type) => {
+      window.addEventListener(type, cancelScrollFixes, { passive: true });
+    });
+
+    const scrollToSection = (target, behavior = 'smooth') => {
+      cancelScrollFixes();
+      const computeTop = () => target.getBoundingClientRect().top + window.pageYOffset - getNavOffset();
+      window.scrollTo({ top: Math.max(0, computeTop()), behavior });
+
+      // iOS Safari toolbar can shift viewport after smooth scrolling; recalc a few times.
+      if (isIOS && behavior === 'smooth') {
+        pendingScrollFixes = [180, 420, 760].map((delay) => setTimeout(() => {
+          window.scrollTo({ top: Math.max(0, computeTop()), behavior: 'auto' });
+        }, delay));
+      }
+    };
+
+    const syncActiveSection = () => {
+      const offset = getNavOffset() + 18;
+      let currentHash = sectionHashes[0];
+      let bestDistance = Infinity;
+
+      sectionNodes.forEach((section) => {
+        const top = section.getBoundingClientRect().top - offset;
+        if (top <= 0) {
+          const distance = Math.abs(top);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            currentHash = `#${section.id}`;
+          }
         }
       });
+
+      // Keep last section active near page end.
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+        currentHash = sectionHashes[sectionHashes.length - 1];
+      }
+
+      setActiveNav(currentHash);
+    };
+
+    let navSyncRaf = null;
+    const requestNavSync = () => {
+      if (navSyncRaf) return;
+      navSyncRaf = requestAnimationFrame(() => {
+        syncActiveSection();
+        navSyncRaf = null;
+      });
+    };
+
+    navLinks.forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const hash = this.getAttribute('href');
+        const target = document.querySelector(hash);
+        if (!target) return;
+
+        // Close the mobile menu first: it lives inside #navbar, so measuring while it is
+        // open would add its height to the scroll offset and stop short of the target.
+        document.getElementById('mobile-menu').classList.add('hidden');
+        setActiveNav(hash);
+        scrollToSection(target, 'smooth');
+        if (!isIOS && history.replaceState) history.replaceState(null, '', hash);
+      });
     });
+
+    window.addEventListener('scroll', requestNavSync, { passive: true });
+    window.addEventListener('resize', requestNavSync);
+    window.addEventListener('orientationchange', requestNavSync);
+    window.addEventListener('load', () => {
+      const hash = window.location.hash;
+      if (hash && sectionHashes.includes(hash)) {
+        const target = document.querySelector(hash);
+        if (target) scrollToSection(target, 'auto');
+      }
+      requestNavSync();
+    });
+    requestNavSync();
 
     // Contact form -> mailto
     document.getElementById('contact-form').addEventListener('submit', function(e) {

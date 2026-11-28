@@ -19,7 +19,12 @@ jobs:
           username: djamel1997
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build and push Docker image
+      - name: Build and push portfolio image
         run: |
-          docker build -t djamel1997/djamel-portfolio:latest .
+          docker build -f Dockerfile.portfolio -t djamel1997/djamel-portfolio:latest .
           docker push djamel1997/djamel-portfolio:latest
+
+      - name: Build and push CV image
+        run: |
+          docker build -f Dockerfile.cv -t djamel1997/djamel-cv:latest .
+          docker push djamel1997/djamel-cv:latest

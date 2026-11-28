@@ -1,0 +1,8 @@
+# Keep the editable CV source out of the public CV image (only the PDF is served).
+**/*.docx
+cv/*.docx
+
+# Only the canonical CV PDF (used by the Preview/Download buttons) goes into the image.
+# This also drops working copies such as "cv/CV – Djamel-Eddine Ladjine.pdf".
+cv/*.pdf
+!cv/CV_Djamel_Eddine__Ladjine.pdf

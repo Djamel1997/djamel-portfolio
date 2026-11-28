@@ -1,0 +1,2 @@
+# Local Kubernetes backups (never commit)
+k8s-backups/
